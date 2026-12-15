@@ -209,7 +209,9 @@ func TestTube(ctx workflow.ActivityContext) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer client.Close()
+	// Deliberately no client.Close(): NewClient returns the SDK's
+	// shared connection, and closing it here kills the workflow
+	// worker for every later activity (found in the live run).
 	return testTubeAttempt(ctx.Context(), &daprAttemptStore{client: client}, input)
 }
 

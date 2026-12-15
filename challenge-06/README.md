@@ -1,8 +1,12 @@
 # Advent of Workflow — Challenge 06: Vacuum Tube Failure
 
-**Status 13 Dec 2026: code written, `go mod tidy` done, all 8 unit tests PASS.**
-Live Dapr run NOT attempted yet (Docker/Dapr CLI not installed — out of
-scope for this step, see "Live-run status"). No submission made.
+**Status 15 Dec 2026: code written, all 8 unit tests PASS. Pushed to
+Daniel's fork under `challenge-06/` 13 Dec 2026 (commit 57d1577f).**
+Live Dapr run 14 Dec 2026 (Dapr 1.19.1 slim, no Docker) found a real
+bug the unit tests missed: `TestTube` closed the SDK's shared client
+connection, killing the workflow worker. Fix applied 15 Dec 2026 —
+removed `defer client.Close()`; a diagnostic live run with that fix
+COMPLETED with `totalAttempts` 11 and `wornCount` 3. No submission made.
 
 - Challenge: https://github.com/diagrid-labs/advent-of-workflow — issue #13
   (fetched live from the public repo via the GitHub API, 13 Dec 2026;
